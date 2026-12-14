@@ -12,9 +12,9 @@ class KdfParams {
 
   /// Fast parameter set for unit and fuzz test suites.
   const KdfParams.fastForTesting()
-      : memoryKiB = PhantomConstants.testArgon2MemoryKiB,
-        parallelism = PhantomConstants.testArgon2Parallelism,
-        iterations = PhantomConstants.testArgon2Iterations;
+    : memoryKiB = PhantomConstants.testArgon2MemoryKiB,
+      parallelism = PhantomConstants.testArgon2Parallelism,
+      iterations = PhantomConstants.testArgon2Iterations;
 
   final int memoryKiB;
   final int parallelism;
@@ -23,10 +23,7 @@ class KdfParams {
 
 /// Detached AEAD encryption output (`tag || ciphertext`).
 class AeadCiphertext {
-  const AeadCiphertext({
-    required this.tag,
-    required this.ciphertext,
-  });
+  const AeadCiphertext({required this.tag, required this.ciphertext});
 
   /// 16-byte Poly1305 authentication tag.
   final Uint8List tag;
@@ -62,8 +59,8 @@ class VolumeKeyMaterial {
     required this.encryptionKey,
     required this.permutationKey,
     required this.volumeEpoch,
-  })  : assert(encryptionKey.length == PhantomConstants.keyBytes),
-        assert(permutationKey.length == PhantomConstants.keyBytes);
+  }) : assert(encryptionKey.length == PhantomConstants.keyBytes),
+       assert(permutationKey.length == PhantomConstants.keyBytes);
 
   /// $K_{\text{enc}}$ (256-bit XChaCha20-Poly1305 sector key).
   final Uint8List encryptionKey;
@@ -97,11 +94,7 @@ abstract class PhantomCryptoEngine {
   Uint8List randomBytes(int length);
 
   /// Keyed or unkeyed BLAKE2b hash with customizable output length [outLen] (1..64).
-  Uint8List blake2b(
-    Uint8List message, {
-    int outLen = 32,
-    Uint8List? key,
-  });
+  Uint8List blake2b(Uint8List message, {int outLen = 32, Uint8List? key});
 
   /// XChaCha20-Poly1305 IETF detached encryption.
   AeadCiphertext aeadEncrypt({

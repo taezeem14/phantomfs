@@ -20,19 +20,10 @@ enum VolumeTier {
 }
 
 /// High-level semantic categories for workspace filtering.
-enum VaultFileCategory {
-  all,
-  documents,
-  projects,
-  source,
-  archives,
-}
+enum VaultFileCategory { all, documents, projects, source, archives }
 
 /// Entry type inside the Copy-on-Write encrypted mini-filesystem.
-enum VaultEntryKind {
-  file,
-  directory,
-}
+enum VaultEntryKind { file, directory }
 
 /// Metadata record for a file or folder stored inside a mounted PhantomFS volume.
 class VaultEntry {
@@ -70,17 +61,17 @@ class VaultEntry {
       DateTime.fromMillisecondsSinceEpoch(modifiedAtUtcMs, isUtc: true);
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'id': id,
-        'parentId': parentId,
-        'name': name,
-        'kind': kind.name,
-        'sizeBytes': sizeBytes,
-        'createdAtUtcMs': createdAtUtcMs,
-        'modifiedAtUtcMs': modifiedAtUtcMs,
-        'mimeType': mimeType,
-        'category': category.name,
-        'logicalBlocks': logicalBlocks,
-      };
+    'id': id,
+    'parentId': parentId,
+    'name': name,
+    'kind': kind.name,
+    'sizeBytes': sizeBytes,
+    'createdAtUtcMs': createdAtUtcMs,
+    'modifiedAtUtcMs': modifiedAtUtcMs,
+    'mimeType': mimeType,
+    'category': category.name,
+    'logicalBlocks': logicalBlocks,
+  };
 
   static VaultEntry fromJson(Map<String, Object?> json) {
     final rawBlocks = json['logicalBlocks'];
@@ -174,10 +165,7 @@ class EntropyReport {
 ///
 /// MUST be disposed via [dispose] when leaving the viewer or sealing the vault.
 class VolatileFileBuffer {
-  VolatileFileBuffer({
-    required this.entry,
-    required this.bytes,
-  });
+  VolatileFileBuffer({required this.entry, required this.bytes});
 
   final VaultEntry entry;
   final Uint8List bytes;
