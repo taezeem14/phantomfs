@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.dart text eol=lf
+*.kt text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.arb text eol=lf
+*.gradle text eol=lf
+*.kts text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.ttf binary
+*.png binary
+*.ico binary
+*.keystore binary
+*.jks binary

@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appTitle": "PhantomFS",
+  "vaultSealedTitle": "Vault Sealed",
+  "vaultSealedSubtitle": "Zero-signature container active. Enter tier passphrase or verify biometrics.",
+  "unlockVaultButton": "Unlock Volume",
+  "biometricUnlockButton": "Biometric Keystore",
+  "passphraseHint": "Volume passphrase",
+  "tierSelectorLabel": "Domain Tag",
+  "kdfProgressTitle": "Argon2id Key Derivation",
+  "navFiles": "Files",
+  "navSecurity": "Security",
+  "navSettings": "Settings",
+  "panicDismountTitle": "Panic Dismount",
+  "panicDismountSubtitle": "Immediately zero-fill all volatile keys & RAM buffers and seal container.",
+  "panicDismountAction": "Zeroize & Seal Now",
+  "entropyCardTitle": "Shannon Entropy & Dispersion",
+  "multiTierTitle": "Multi-Tier Deniability",
+  "multiTierSubtitle": "Guard hidden inner volume sectors from decoy write collisions.",
+  "shakeLockTitle": "Shake-to-Lock & Idle Auto-Dismount",
+  "shakeLockSubtitle": "Seal vault on abrupt motion or background inactivity.",
+  "viewerZeroLeakBanner": "In-Memory Volatile Buffer • Zero Disk Footprint"
+}
